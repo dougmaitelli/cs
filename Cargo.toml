@@ -2,6 +2,7 @@
 name = "cs"
 edition = "2021"
 description = "CLI snippet manager"
+license = "AGPL-3.0-only"
 
 [[bin]]
 name = "cs"
