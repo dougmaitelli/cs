@@ -2,7 +2,7 @@
 
 `cs` is a command-line snippet manager written in Rust. It stores shell commands and provides fast search, selection, and execution.
 
-[![cs demo](./demo.gif)](./demo.gif)
+[![cs demo](./assets/demo.gif)](./assets/demo.gif)
 
 ## Installation
 

@@ -127,7 +127,7 @@ jobs:
           gh release upload "$TAG_NAME" "cs-aarch64-linux" --clobber
 
   update-demo:
-    name: Update demo.gif
+    name: Update assets/demo.gif
     needs: create-release
     runs-on: ubuntu-latest
     steps:
@@ -135,20 +135,17 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
-      - name: Build release binary
-        run: cargo build --release
-
-      - name: Generate demo.gif
-        run: docker run --rm -v $PWD:/vhs ghcr.io/charmbracelet/vhs:latest demo.tape
+      - name: Generate assets/demo.gif
+        run: ./generateDemo.sh --docker
 
       - uses: stefanzweifel/git-auto-commit-action@v7
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          commit_message: Update demo.gif
+          commit_message: Update assets/demo.gif
           branch: master
           commit_user_name: vhs-action
           commit_user_email: actions@github.com
           commit_author: vhs-action <actions@github.com>
-          file_pattern: '*.gif'
+          file_pattern: 'assets/demo.gif'
           skip_checkout: true

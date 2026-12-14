@@ -1,3 +1,4 @@
+# Run ./generateDemo.sh to stage the release binary in an isolated directory.
 Output demo.gif
 
 Set Shell "bash"
@@ -7,8 +8,9 @@ Set Width 1400
 Set Height 800
 
 Hide
-Env XDG_CONFIG_HOME "/tmp/demo"
-Type "alias cs='./target/release/cs'"
+Type@1ms 'export XDG_CONFIG_HOME="$PWD/config"'
+Enter
+Type@1ms "alias cs='./cs --no-fzf'"
 Enter
 Type "clear"
 Enter
@@ -21,6 +23,7 @@ Show
 Type "cs add"
 Sleep 500ms
 Enter
+Wait+Screen /Command/
 
 Type "du -ah / | sort -rh | head -n 10"
 Sleep 500ms
@@ -36,6 +39,7 @@ Enter
 
 Sleep 1500ms
 Enter
+Wait+Screen /Snippet added:/
 
 Hide
 Type "clear"
@@ -49,6 +53,7 @@ Show
 Type "cs add"
 Sleep 500ms
 Enter
+Wait+Screen /Command/
 
 Type "du -ah / | sort -rh | head -n 5"
 Sleep 500ms
@@ -64,6 +69,7 @@ Enter
 
 Sleep 1500ms
 Enter
+Wait+Screen /Snippet added:/
 
 Hide
 Type "clear"
@@ -77,6 +83,7 @@ Show
 Type "cs add"
 Sleep 500ms
 Enter
+Wait+Screen /Command/
 
 Type "sudo firewall-cmd --permanent --list-ports"
 Sleep 500ms
@@ -94,6 +101,7 @@ Sleep 1000ms
 Type "fedora"
 Sleep 500ms
 Enter
+Wait+Screen /Snippet added:/
 
 Hide
 Type "clear"
