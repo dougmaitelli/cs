@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -e
 
+"$(git rev-parse --absolute-git-dir)/gh-actions/latest/hooks/pre-push" "$@"
+
 echo "Running cargo fmt check..."
 cargo fmt --all -- --check
 

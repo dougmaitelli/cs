@@ -8,6 +8,9 @@ license = "AGPL-3.0-only"
 name = "cs"
 path = "src/main.rs"
 
+[package.metadata.cross.build.env]
+passthrough = ["VERSION"]
+
 [dependencies]
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }

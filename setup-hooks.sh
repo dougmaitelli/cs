@@ -1,10 +1,10 @@
-#!/usr/bin/env bash
-set -e
+#!/bin/sh
+set -eu
 
-echo "Setting up git hooks..."
-
-# Set the hooks path to .githooks
-git config core.hooksPath .githooks
-
-echo "Git hooks configured successfully!"
-echo "Hooks are now linked from .githooks/"
+dir="$(git rev-parse --absolute-git-dir)/gh-actions/latest"
+if [ -d "$dir/.git" ]; then
+  git -C "$dir" pull --ff-only
+else
+  git clone --depth 1 --branch latest https://github.com/dougmaitelli/gh-actions.git "$dir"
+fi
+git config --local core.hooksPath .githooks

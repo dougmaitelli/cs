@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Publish a version tag only if it points to this full commit SHA. Leave blank to validate.
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -15,13 +21,20 @@ concurrency:
 jobs:
   validate:
     name: Validate release
+    if: ${{ !github.event.deleted }}
     permissions:
       contents: read
       pull-requests: read
     uses: ./.github/workflows/ci.yml
+    with:
+      release_sha: ${{ inputs.release_sha }}
 
   create-release:
     needs: validate
+    if: >-
+      github.ref_type == 'tag' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && inputs.release_sha == github.sha))
     name: Create Release
     runs-on: ubuntu-latest
     steps:
@@ -37,12 +50,12 @@ jobs:
 
       - name: Create GitHub Release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ steps.cliff.outputs.changelog }}
         run: |
-          TAG_NAME="${GITHUB_REF#refs/tags/}"
-          gh release create "$TAG_NAME" \
-            --title "$TAG_NAME" \
-            --notes "${{ steps.cliff.outputs.content }}"
+          flags=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease --latest=false); fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$NOTES" "${flags[@]}"
 
   build:
     name: Build release binary (${{ matrix.target }})
@@ -71,7 +84,7 @@ jobs:
         uses: dtolnay/rust-toolchain@master
         with:
           toolchain: stable
-          target: ${{ matrix.target }}
+          targets: ${{ matrix.target }}
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -142,7 +155,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          commit_message: Update assets/demo.gif
+          commit_message: "docs: refresh CLI demo"
           branch: master
           commit_user_name: vhs-action
           commit_user_email: actions@github.com
