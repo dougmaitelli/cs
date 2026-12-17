@@ -64,7 +64,9 @@ os = "fedora"
 
 ## Development
 
-Use [Conventional Commits](https://github.com/dougmaitelli/gh-actions#check-commits-and-pr-titles) for PR titles and direct commits to `master`. Mark breaking changes with `!` before the colon in the PR title. With Git, Node.js and Rust installed, run `./setup-hooks.sh` to install or refresh commit checks alongside formatting and Clippy.
+Use [Conventional Commits](https://github.com/dougmaitelli/gh-actions#check-commits-and-pr-titles) for PR titles and direct commits to `master`. Mark breaking changes with `!` before the colon in the PR title.
+
+Run `make hooks` to install or refresh the [shared Git hooks](https://github.com/dougmaitelli/gh-actions#install-local-hooks), including if you previously ran `./setup-hooks.sh`. Pushes also run `make fmt-check lint` to check Rust formatting and Clippy.
 
 Push a `vMAJOR.MINOR.PATCH` tag to release manually. The binaries use the tag as their version.
 

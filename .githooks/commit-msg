@@ -1,3 +1,0 @@
-#!/bin/sh
-set -eu
-exec "$(git rev-parse --absolute-git-dir)/gh-actions/latest/hooks/commit-msg" "$@"
